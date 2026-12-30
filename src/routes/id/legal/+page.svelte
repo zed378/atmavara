@@ -1,0 +1,9 @@
+<svelte:head>
+  <title>Privasi, ketentuan, dan sangkalan | Atmavara Law Firm</title>
+  <meta name="description" content="Bagaimana situs ini menangani informasi.">
+  <meta property="og:title" content="Privasi, ketentuan, dan sangkalan | Atmavara Law Firm">
+  <meta property="og:description" content="Bagaimana situs ini menangani informasi.">
+</svelte:head>
+
+<section class="ph"><h1>Privasi, ketentuan, dan sangkalan</h1><p class="lead">Dalam bahasa sederhana, supaya Anda tahu apa yang terjadi sebelum menghubungi kami.</p></section>
+<div class="prose"><h2 id="privacy">Privasi</h2><p>Situs ini tidak memiliki formulir yang mengirim data kepada kami, tidak memakai pelacak iklan, dan tidak memakai analitik. Centang pada daftar periksa hanya tersimpan di browser Anda. Penyedia hosting kami dapat menyimpan catatan akses teknis.</p><p>Kalau Anda menghubungi kami lewat WhatsApp atau email, kami menerima isi pesan Anda dan memakainya untuk membalas, memeriksa benturan kepentingan, dan mengerjakan jasa hukum kalau Anda menunjuk kami. WhatsApp dan penyedia email memproses pesan sesuai kebijakan mereka sendiri. Anda dapat meminta untuk melihat, memperbaiki, atau menghapus data pribadi Anda lewat atmavaralawfirm@gmail.com. Sebagian catatan mungkin wajib disimpan menurut hukum atau kewajiban profesi.</p><h2 id="terms">Ketentuan penggunaan</h2><p>Anda boleh membaca, mencetak, dan membagikan halaman ini dengan menyebut sumbernya. Mohon tidak menerbitkannya sebagai karya sendiri atau mengubah maknanya. Isi situs dapat kami perbarui atau hapus sewaktu-waktu.</p><h2 id="disclaimer">Sangkalan</h2><p>Situs ini memuat informasi umum dan bukan nasihat hukum. Menghubungi kami tidak dengan sendirinya menimbulkan hubungan advokat dan klien. Hubungan itu dimulai saat kedua pihak menyepakati penunjukan secara tertulis. Peta di situs ini adalah ilustrasi, bukan lokasi nyata.</p></div>

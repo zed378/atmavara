@@ -1,0 +1,22 @@
+WEBSITE ATMAVARA LAW FIRM
+
+Cara pasang di Hostinger:
+1. Buka hPanel, lalu File Manager, lalu folder public_html.
+2. Unggah seluruh ISI folder atmavara-law-firm, bukan foldernya,
+   sehingga index.html berada langsung di dalam public_html.
+3. Buka domain Anda. Versi Inggris ada di halaman utama, versi Indonesia di /id/.
+
+Sebelum dibuka untuk umum:
+- Pastikan kantor sudah resmi berdiri dan nama yang dipakai sama dengan aktanya.
+- Kedua partner memeriksa isi layanan, artikel, dan halaman legal.
+- Hapus berkas BACA-DULU.txt ini dari server.
+
+Untuk melihat di komputer: ekstrak ZIP dulu, lalu klik dua kali index.html.
+
+Isi folder:
+- index.html dan halaman lain   : versi Inggris
+- id/                           : versi Indonesia
+- css/style.css                 : warna, huruf, dan tata letak
+- js/site.js                    : peta interaktif, uji kesiapan, pesan WhatsApp
+- img/                          : foto dan logo
+- fonts/                        : huruf EB Garamond dan Inter (lisensi terbuka)
