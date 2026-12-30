@@ -7,22 +7,55 @@
 
   let ticks = $state({});
   let notice = $state({});
+  let storageBlocked = $state(false);
+  const timers = new Map();
 
   onMount(() => {
     try {
       ticks = JSON.parse(localStorage.getItem('atmavara-ticks')) || {};
     } catch {
       ticks = {};
+      storageBlocked = true;
     }
+    return () => {
+      timers.forEach(clearTimeout);
+      timers.clear();
+    };
   });
 
-  const tick = (key, value) => {
-    ticks[key] = value;
+  const save = () => {
     try {
       localStorage.setItem('atmavara-ticks', JSON.stringify(ticks));
     } catch {
-      // Storage can be unavailable in private mode; ticks then last for this visit only.
+      storageBlocked = true;
     }
+  };
+
+  const tick = (key, value) => {
+    ticks[key] = value;
+    save();
+  };
+
+  const reset = (i) => {
+    checklists[i].p.forEach((_, j) => {
+      ticks[`c${i}-${j}`] = false;
+    });
+    save();
+    setNotice(i, l ? 'Daftar direset' : 'Checklist reset');
+  };
+
+  const doneCounts = $derived(checklists.map((c, i) => c.p.filter((_, j) => ticks[`c${i}-${j}`]).length));
+
+  const setNotice = (i, msg) => {
+    notice[i] = msg;
+    clearTimeout(timers.get(i));
+    timers.set(
+      i,
+      setTimeout(() => {
+        notice[i] = '';
+        timers.delete(i);
+      }, 2200)
+    );
   };
 
   const copy = async (i) => {
@@ -30,23 +63,35 @@
     const text = list.t[l] + '\n' + list.p.map((p, j) => (ticks[`c${i}-${j}`] ? '[x] ' : '[ ] ') + p[l]).join('\n');
     try {
       await navigator.clipboard.writeText(text);
-      notice[i] = l ? 'Tersalin' : 'Copied';
+      setNotice(i, l ? 'Tersalin' : 'Copied');
     } catch {
-      notice[i] = l ? 'Penyalinan diblokir' : 'Copy was blocked';
+      setNotice(i, l ? 'Penyalinan diblokir' : 'Copy was blocked');
     }
-    setTimeout(() => (notice[i] = ''), 2200);
   };
 </script>
+
+{#if storageBlocked}
+  <p class="cl-warn" role="status">
+    {l
+      ? 'Penyimpanan browser tidak tersedia. Centang hanya bertahan selama kunjungan ini.'
+      : 'Browser storage is unavailable. Ticks will last for this visit only.'}
+  </p>
+{/if}
 
 <div class="cols" id="cl">
   {#each checklists as c, i}
     <article>
+      <p class="cl-meta">{doneCounts[i]} / {c.p.length} {l ? 'selesai' : 'done'}</p>
       <h3>{c.t[l]}</h3>
       {#each c.p as p, j}
         <label><input type="checkbox" checked={!!ticks[`c${i}-${j}`]} onchange={(e) => tick(`c${i}-${j}`, e.currentTarget.checked)}><span>{p[l]}</span></label>
       {/each}
       <div class="gap"></div>
-      <button class="cp" type="button" onclick={() => copy(i)}>{notice[i] || (l ? 'Salin daftar' : 'Copy checklist')}</button>
+      <div class="cl-acts">
+        <button class="cp" type="button" onclick={() => copy(i)}>{notice[i] || (l ? 'Salin daftar' : 'Copy checklist')}</button>
+        <button class="cp-reset" type="button" disabled={doneCounts[i] === 0} onclick={() => reset(i)}>{l ? 'Atur ulang' : 'Reset'}</button>
+      </div>
+      <span class="sr-only" aria-live="polite">{notice[i] || ''}</span>
     </article>
   {/each}
 </div>

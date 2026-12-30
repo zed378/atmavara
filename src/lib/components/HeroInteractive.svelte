@@ -97,7 +97,7 @@
 
   const current = $derived(pillars[active]);
   const lead = $derived(partners[current.lead]);
-  const base = $derived(id ? '/id' : '');
+  const base = '';
   const waHref = $derived(
     `https://wa.me/${lead.wa}?text=` +
       encodeURIComponent(

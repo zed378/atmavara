@@ -35,7 +35,7 @@
 </script>
 
 <div class="desk">
-  <div class="tabs" id="tabs">
+  <div class="tabs" id="tabs" role="group" aria-label={t('Choose a situation', 'Pilih situasi')}>
     {#each situations as s, i}
       <button type="button" aria-pressed={i === sit} onclick={() => (sit = i)}>{s.t[l]}</button>
     {/each}
@@ -57,6 +57,6 @@
       {/each}
       {/key}
     </div>
-    <div class="out"><p id="res" aria-live="polite">{#key result}<span class="fresh" style="display:block">{result}</span>{/key}</p><a class="btn" id="wa" href={wa} target="_blank" rel="noopener">{t('Discuss on WhatsApp', 'Diskusikan lewat WhatsApp')}</a></div>
+    <div class="out"><p id="res" aria-live="polite">{#key result}<span class="fresh" style="display:block">{result}</span>{/key}</p><a class="btn" id="wa" href={wa} target="_blank" rel="noopener">{t('Discuss on WhatsApp', 'Diskusikan lewat WhatsApp')}<span class="sr-only">{t(' (opens in a new tab)', ' (membuka tab baru)')}</span></a></div>
   </div>
 </div>

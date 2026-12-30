@@ -1,10 +1,11 @@
 <script>
+  import { i18n } from '#lib/i18n.svelte.js';
+
   let { lang, path } = $props();
   let open = $state(false);
   let menu;
 
   const id = $derived(lang === 'id');
-  const base = $derived(id ? '/id' : '');
   const links = $derived(
     [
       ['/services', 'Services', 'Layanan'],
@@ -38,22 +39,22 @@
 <svelte:document onclick={dismiss} onkeydown={onkey} />
 
 <header class="head">
-  <a class="logo" href={base || '/'}><img src="/img/mark.png" alt="" width="536" height="364">Atmavara Law Firm</a>
+  <a class="logo" href="/"><img src="/img/mark.png" alt="" width="536" height="364">Atmavara Law Firm</a>
   <nav aria-label={id ? 'Utama' : 'Main'}>
     {#each links as l (l.to)}
-      <a href={base + l.to} aria-current={path === l.to ? 'page' : undefined}>{l.label}</a>
+      <a href={l.to} aria-current={path === l.to ? 'page' : undefined}>{l.label}</a>
     {/each}
   </nav>
-  <div class="lang" role="group" aria-label="Language / Bahasa">
-    <a href={path} aria-current={id ? undefined : 'true'} hreflang="en">EN</a>
-    <a href={path === '/' ? '/id' : `/id${path}`} aria-current={id ? 'true' : undefined} hreflang="id">ID</a>
+  <div class="lang" role="group" aria-label={id ? 'Pilih bahasa' : 'Language'}>
+    <button type="button" aria-pressed={!id} onclick={() => i18n.set('en')}>EN</button>
+    <button type="button" aria-pressed={id} onclick={() => i18n.set('id')}>ID</button>
   </div>
   <a class="btn lt" href={wa} target="_blank" rel="noopener">{id ? 'Konsultasi gratis' : 'Free consultation'}</a>
   <details class="mnu" bind:open bind:this={menu}>
     <summary>Menu</summary>
     <div>
       {#each links as l (l.to)}
-        <a href={base + l.to} aria-current={path === l.to ? 'page' : undefined}>{l.label}</a>
+        <a href={l.to} aria-current={path === l.to ? 'page' : undefined}>{l.label}</a>
       {/each}
       <a class="btn lt" href={wa} target="_blank" rel="noopener">{id ? 'Konsultasi awal gratis' : 'Free first consultation'}</a>
     </div>

@@ -1,6 +1,8 @@
 <script>
+  import { onMount } from 'svelte';
   import { afterNavigate, onNavigate } from '$app/navigation';
   import { page } from '$app/state';
+  import { i18n } from '#lib/i18n.svelte.js';
   import { reveal } from '#lib/reveal.js';
   import '#lib/styles/style.css';
   import '#lib/styles/motion.css';
@@ -10,6 +12,10 @@
   let { children } = $props();
   let main;
   let release = () => {};
+
+  onMount(() => {
+    i18n.init();
+  });
 
   afterNavigate(() => {
     release();
@@ -26,22 +32,13 @@
       });
     });
   });
-  const lang = $derived(/^\/id(\/|$)/.test(page.url.pathname) ? 'id' : 'en');
-  const path = $derived(page.url.pathname.replace(/^\/id(?=\/|$)/, '') || '/');
 
-  // hooks.server.js only covers the prerendered HTML, not client navigation.
-  $effect(() => {
-    document.documentElement.lang = lang;
-  });
+  const path = $derived(page.url.pathname || '/');
 </script>
 
-<svelte:head>
-  <link rel="alternate" hreflang={lang === 'id' ? 'en' : 'id'} href={lang === 'id' ? path : path === '/' ? '/id' : `/id${path}`}>
-</svelte:head>
-
-<a class="skip" href="#isi">{lang === 'id' ? 'Langsung ke isi' : 'Skip to content'}</a>
-<Header {lang} {path} />
+<a class="skip" href="#isi">{i18n.isId ? 'Langsung ke isi' : 'Skip to content'}</a>
+<Header lang={i18n.lang} {path} />
 <main id="isi" bind:this={main}>
   {@render children()}
 </main>
-<Footer {lang} />
+<Footer lang={i18n.lang} />

@@ -1,4 +1,2 @@
-export const handle = ({ event, resolve }) => {
-  const lang = /^\/id(\/|$)/.test(event.url.pathname) ? 'id' : 'en';
-  return resolve(event, { transformPageChunk: ({ html }) => html.replace('%lang%', lang) });
-};
+export const handle = ({ event, resolve }) =>
+  resolve(event, { transformPageChunk: ({ html }) => html.replace('%lang%', 'en') });
