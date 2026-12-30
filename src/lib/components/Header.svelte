@@ -43,7 +43,7 @@
 
 <header class={['head', { front: path === '/', clear: path === '/' && !open && scrollY < 32 }]}>
   <a class="logo" href={localize(lang, '/')}>
-    <img src="/img/mark.png" alt="" width="536" height="364">
+    <img src="/img/icon.svg" alt="" width="600" height="400">
     <span>Atmavara <span>Law Firm</span></span>
   </a>
   <nav aria-label={id ? 'Utama' : 'Main'}>

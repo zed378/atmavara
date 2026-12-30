@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <style>
+    .av-stroke {
+      fill: none;
+      stroke: #C8B07B;
+      stroke-width: 11;
+      stroke-linecap: butt;
+      stroke-linejoin: miter;
+    }
+    .av-cap {
+      fill: none;
+      stroke: #C8B07B;
+      stroke-width: 11;
+      stroke-linecap: square;
+    }
+  </style>
+
+  
+  
+  <polyline class="av-stroke" points="69,361 232,33 386,361" />
+  
+  <line class="av-stroke" x1="133" y1="234" x2="328" y2="234" />
+  
+  <line class="av-cap" x1="28" y1="361" x2="143" y2="361" />
+
+  
+  
+  <polyline class="av-stroke" points="237,139 382,366 525,33" />
+  
+  <line class="av-cap" x1="404" y1="33" x2="573" y2="33" />
+</svg>

@@ -11,7 +11,7 @@
     '@type': 'LegalService',
     name: 'Atmavara Law Firm',
     url: SITE,
-    logo: `${SITE}/img/mark.png`,
+    logo: `${SITE}/img/icon.svg`,
     image: `${SITE}/img/og.png`,
     email: 'atmavaralawfirm@gmail.com',
     telephone: ['+6287885261625', '+6282188551192'],
