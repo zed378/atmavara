@@ -25,7 +25,7 @@
 <RiskChain lang="id" />
 </section>
 <section class="band lists" id="lists"><h2>Daftar periksa untuk dibawa ke rapat</h2><p>Centang yang sudah selesai, lalu salin daftarnya untuk tim. Centangnya hanya tersimpan di browser ini.</p><Checklists lang="id" /></section>
-<section class="band dark end"><h2>Ceritakan bagian yang terasa janggal.</h2><p class="lead">Konsultasi awal gratis. Beberapa kalimat sudah cukup untuk memulai. Simpan dulu dokumen rahasia sampai kami memeriksa benturan kepentingan.</p><div class="acts"><a class="btn" href="https://wa.me/6287885261625?text=Halo%20Atmavara%20Law%20Firm%2C%20saya%20ingin%20menjadwalkan%20konsultasi%20awal%20gratis." target="_blank" rel="noopener">Konsultasi awal gratis</a><a class="b2" href="/contact">Semua kontak</a></div></section>
+<section class="band dark end"><h2>Ceritakan bagian yang terasa janggal.</h2><p class="lead">Konsultasi awal gratis. Beberapa kalimat sudah cukup untuk memulai. Simpan dulu dokumen rahasia sampai kami memeriksa benturan kepentingan.</p><div class="acts"><a class="btn" href="https://wa.me/6287885261625?text=Halo%20Atmavara%20Law%20Firm%2C%20saya%20ingin%20menjadwalkan%20konsultasi%20awal%20gratis." target="_blank" rel="noopener">Konsultasi awal gratis</a><a class="b2" href="/id/contact">Semua kontak</a></div></section>
 {:else}
 <section class="ph"><h1>Check your own position first</h1><p class="lead">Three tools you can use without contacting us. Your answers are not sent anywhere.</p></section>
 <section class="band sit" id="situations">

@@ -29,6 +29,7 @@
     {
       num: '01',
       tab: ['Mining & forestry', 'Tambang & kehutanan'],
+      cta: ['See mining services', 'Lihat layanan tambang'],
       href: '/services#mining',
       question: [
         'Do the licence boundary, forest approval and actual clearing tell the same story?',
@@ -45,6 +46,7 @@
     {
       num: '02',
       tab: ['Energy & EPC', 'Energi & EPC'],
+      cta: ['See energy & EPC services', 'Lihat layanan energi & EPC'],
       href: '/services#energy',
       question: [
         'If one contract slips by a month, which other agreement triggers a claim?',
@@ -61,6 +63,7 @@
     {
       num: '03',
       tab: ['Corporate & M&A', 'Korporasi & M&A'],
+      cta: ['See corporate & M&A services', 'Lihat layanan korporasi & M&A'],
       href: '/services#ma',
       question: [
         'What unpaid obligations, claims and disputes stay inside the company after closing?',
@@ -77,6 +80,7 @@
     {
       num: '04',
       tab: ['Disputes & criminal', 'Sengketa & pidana'],
+      cta: ['See dispute services', 'Lihat layanan sengketa'],
       href: '/services#criminal',
       question: [
         'What is your exact legal status, what is being asked, and which deadline applies?',
@@ -97,7 +101,7 @@
 
   const current = $derived(pillars[active]);
   const lead = $derived(partners[current.lead]);
-  const base = '';
+  const base = $derived(id ? '/id' : '');
   const waHref = $derived(
     `https://wa.me/${lead.wa}?text=` +
       encodeURIComponent(
@@ -131,13 +135,17 @@
     )}</p>
 
     <div class="acts">
-      <a class="btn lt" href={waHref} target="_blank" rel="noopener">{t('Free first consultation', 'Konsultasi awal gratis')}</a>
-      <a class="b2" href={base + current.href}>{t(`Explore ${current.tab[0].toLowerCase()}`, `Lihat ${current.tab[1].toLowerCase()}`)}</a>
+      <a class="btn lt" href={waHref} target="_blank" rel="noopener">{t('Free consultation on WhatsApp', 'Konsultasi gratis lewat WhatsApp')}</a>
+      <a class="b2" href={base + current.href}>{current.cta[l]}</a>
     </div>
 
     <div class="pedigree">
       <span>{t("Partners' prior in-house & firm experience", 'Pengalaman in-house & kantor hukum para partner')}</span>
       <p>Star Energy Geothermal · JOB Pertamina–Talisman · PT Waskita Karya (Persero) Tbk · PT 28 Resources</p>
+      <small>{t(
+        'Experience gained before Atmavara Law Firm. The organisations named are not firm clients and do not endorse the firm.',
+        'Pengalaman diperoleh sebelum Atmavara Law Firm. Organisasi yang disebut bukan klien kantor dan tidak memberikan dukungan kepada kantor.'
+      )}</small>
     </div>
   </div>
 
@@ -179,19 +187,11 @@
             <img src={lead.img} alt="" width="900" height="1125" fetchpriority="high">
           </span>
           <div>
-            <small>{t('Lead partner', 'Partner penanggung jawab')}</small>
+            <small>{t('Partner to contact', 'Partner yang bisa dihubungi')}</small>
             <b>{lead.name}</b>
             <span>{lead.role[l]} · {lead.exp[l]}</span>
           </div>
         </a>
-        <div class="lead-switch" aria-label={t('Partners', 'Partner')}>
-          {#each partners as p, idx}
-            <a href="{base}/team#{p.id}" class={{ on: current.lead === idx }}>
-              <img src={p.img} alt={p.name} width="900" height="1125" fetchpriority="high">
-              <span>{p.id === 'erwin' ? 'Erwin' : 'Pramudya'}</span>
-            </a>
-          {/each}
-        </div>
       </div>
     </div>
   </div>

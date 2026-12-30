@@ -392,7 +392,7 @@ export const topics = [
   ],
   [
     "Corporate commercial",
-    "Komersial korporasi"
+    "Kontrak komersial"
   ],
   [
     "Civil law",

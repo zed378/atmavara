@@ -1,35 +1,31 @@
-const KEY = 'atmavara-lang';
+import { page } from '$app/state';
+import { langOf } from './paths.js';
 
-let current = $state('en');
+const KEY = 'atmavara-lang';
 
 export const i18n = {
   get lang() {
-    return current;
+    return langOf(page.url.pathname);
   },
   get isId() {
-    return current === 'id';
-  },
-  set(next) {
-    if (next !== 'en' && next !== 'id') return;
-    current = next;
-    if (typeof document !== 'undefined') document.documentElement.lang = next;
-    try {
-      localStorage.setItem(KEY, next);
-    } catch {
-      // Private mode or blocked storage: selection stays active for this visit.
-    }
-  },
-  init() {
-    try {
-      const saved = localStorage.getItem(KEY);
-      if (saved === 'en' || saved === 'id') {
-        current = saved;
-      } else if (typeof navigator !== 'undefined' && /^id\b/i.test(navigator.language || '')) {
-        current = 'id';
-      }
-    } catch {
-      // Ignore storage read errors.
-    }
-    if (typeof document !== 'undefined') document.documentElement.lang = current;
+    return this.lang === 'id';
   }
+};
+
+export const remember = (lang) => {
+  try {
+    localStorage.setItem(KEY, lang);
+  } catch {
+    // Blocked storage: the address still carries the language.
+  }
+};
+
+export const prefersId = () => {
+  let saved = null;
+  try {
+    saved = localStorage.getItem(KEY);
+  } catch {
+    // Blocked storage: fall back to the browser language.
+  }
+  return saved ? saved === 'id' : /^id\b/i.test(navigator.language || '');
 };

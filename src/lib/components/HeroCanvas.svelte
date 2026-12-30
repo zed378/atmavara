@@ -5,6 +5,13 @@
   let canvas;
   let pointer = { x: 0.68, y: 0.48, tx: 0.68, ty: 0.48, active: false };
   let modeBlend = 0;
+  let still;
+
+  // Reduced motion draws one frame, so it has to be redrawn when the tab changes.
+  $effect(() => {
+    active;
+    still?.();
+  });
 
   onMount(() => {
     if (!canvas) return;
@@ -236,14 +243,20 @@
       pointer.active = true;
     };
 
+    const refit = () => {
+      resize();
+      if (reduce) render();
+    };
+    if (reduce) still = render;
+
     resize();
     render();
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', refit);
     window.addEventListener('pointermove', onPointer, { passive: true });
 
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', refit);
       window.removeEventListener('pointermove', onPointer);
     };
   });
