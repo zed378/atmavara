@@ -7,8 +7,6 @@
   let menu;
 
   const id = $derived(lang === 'id');
-  // The 404 page has no counterpart, so its language links go home.
-  const here = $derived(path === '/404' ? '/' : path);
   const links = $derived(
     [
       ['/services', 'Services', 'Layanan'],
@@ -49,8 +47,8 @@
     {/each}
   </nav>
   <div class="lang" role="group" aria-label={id ? 'Pilih bahasa' : 'Language'}>
-    <a href={localize('en', here)} hreflang="en" aria-current={id ? undefined : 'true'} data-sveltekit-noscroll onclick={() => remember('en')}>EN</a>
-    <a href={localize('id', here)} hreflang="id" aria-current={id ? 'true' : undefined} data-sveltekit-noscroll onclick={() => remember('id')}>ID</a>
+    <a href={localize('en', path)} hreflang="en" aria-current={id ? undefined : 'true'} data-sveltekit-noscroll onclick={() => remember('en')}>EN</a>
+    <a href={localize('id', path)} hreflang="id" aria-current={id ? 'true' : undefined} data-sveltekit-noscroll onclick={() => remember('id')}>ID</a>
   </div>
   <a class="btn lt" href={wa} target="_blank" rel="noopener">{id ? 'Konsultasi gratis' : 'Free consultation'}</a>
   <details class="mnu" bind:open bind:this={menu}>
