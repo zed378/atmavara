@@ -25,6 +25,10 @@
   <label for="w1"><b>{id ? 'Topik' : 'Topic'}</b><select id="w1" bind:value={topic}>{#each topics as o, i}<option value={i}>{o[l]}</option>{/each}</select></label>
   <label for="w2"><b>{id ? 'Tenggat' : 'Deadline'}</b><select id="w2" bind:value={deadline}>{#each deadlines as o, i}<option value={i}>{o[l]}</option>{/each}</select></label>
   <label for="w3"><b>{id ? 'Kirim ke' : 'Send to'}</b><select id="w3" bind:value={to}>{#each partners as p, i}<option value={i}>{p.name}</option>{/each}</select></label>
-  <output id="wm" aria-live="polite">{message}</output>
+  <div>
+    <b>{id ? 'Pratinjau pesan' : 'Message preview'}</b>
+    <output id="wm" for="w1 w2 w3" aria-live="polite">{message}</output>
+  </div>
+  <p>{id ? 'Anda dapat menyunting pesan di WhatsApp sebelum mengirimnya.' : 'You can edit the message in WhatsApp before sending it.'}</p>
   <div><a class="btn lt" id="wg" href="https://wa.me/{partners[to].number}?text={encodeURIComponent(message)}" target="_blank" rel="noopener">{id ? 'Buka WhatsApp' : 'Open WhatsApp'}</a></div>
 </form>

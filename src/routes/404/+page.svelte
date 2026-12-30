@@ -6,7 +6,7 @@
 </script>
 
 <svelte:head>
-  <title>404 — {t('Page not found', 'Halaman tidak ditemukan')} | Atmavara Law Firm</title>
+  <title>404 | {t('Page not found', 'Halaman tidak ditemukan')} | Atmavara Law Firm</title>
   <meta name="robots" content="noindex">
 </svelte:head>
 

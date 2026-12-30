@@ -5,6 +5,7 @@
   let { lang, path } = $props();
   let open = $state(false);
   let menu;
+  let scrollY = $state(0);
 
   const id = $derived(lang === 'id');
   const links = $derived(
@@ -37,22 +38,28 @@
   };
 </script>
 
+<svelte:window bind:scrollY />
 <svelte:document onclick={dismiss} onkeydown={onkey} />
 
-<header class="head">
-  <a class="logo" href={localize(lang, '/')}><img src="/img/mark.png" alt="" width="536" height="364">Atmavara Law Firm</a>
+<header class={['head', { front: path === '/', clear: path === '/' && !open && scrollY < 32 }]}>
+  <a class="logo" href={localize(lang, '/')}>
+    <img src="/img/mark.png" alt="" width="536" height="364">
+    <span>Atmavara <span>Law Firm</span></span>
+  </a>
   <nav aria-label={id ? 'Utama' : 'Main'}>
     {#each links as l (l.to)}
-      <a href={l.href} aria-current={path === l.to ? 'page' : undefined}>{l.label}</a>
+      <a href={l.href} aria-current={path === l.to ? 'page' : l.to === '/insights' && path.startsWith('/article-') ? 'location' : undefined}>{l.label}</a>
     {/each}
   </nav>
   <div class="lang" role="group" aria-label={id ? 'Pilih bahasa' : 'Language'}>
     <a href={localize('en', path)} hreflang="en" aria-current={id ? undefined : 'true'} data-sveltekit-noscroll onclick={() => remember('en')}>EN</a>
     <a href={localize('id', path)} hreflang="id" aria-current={id ? 'true' : undefined} data-sveltekit-noscroll onclick={() => remember('id')}>ID</a>
   </div>
-  <a class="btn lt" href={wa} target="_blank" rel="noopener">{id ? 'Konsultasi gratis' : 'Free consultation'}</a>
+  <a class="btn consultation" href={wa} target="_blank" rel="noopener">{id ? 'Konsultasi gratis' : 'Free consultation'}<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.4"/></svg></a>
   <details class="mnu" bind:open bind:this={menu}>
-    <summary>Menu</summary>
+    <summary aria-label={open ? (id ? 'Tutup menu' : 'Close menu') : 'Menu'}>
+      <svg width="26" height="22" viewBox="0 0 26 22" fill="none" aria-hidden="true"><path d={open ? 'M5 3 21 19M5 19 21 3' : 'M1 7H25M1 15H25'} stroke="currentColor" stroke-width="1.5"/></svg>
+    </summary>
     <div>
       {#each links as l (l.to)}
         <a href={l.href} aria-current={path === l.to ? 'page' : undefined}>{l.label}</a>

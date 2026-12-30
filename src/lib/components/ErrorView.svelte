@@ -11,8 +11,8 @@
   const link = (p) => localize(i18n.lang, p);
 
   const landmarks = [
-    { path: '/', x: 148, y: 148, code: '01', en: 'Home', id: 'Beranda', descEn: 'Overview & interactive hero', descId: 'Ringkasan & hero interaktif' },
-    { path: '/services', x: 372, y: 118, code: '02', en: 'Services', id: 'Layanan', descEn: 'Ten practice areas', descId: 'Sepuluh bidang layanan' },
+    { path: '/', x: 148, y: 148, code: '01', en: 'Home', id: 'Beranda', descEn: 'Firm and practice areas', descId: 'Firma dan bidang praktik' },
+    { path: '/services', x: 372, y: 118, code: '02', en: 'Services', id: 'Layanan', descEn: 'Mining, energy, EPC, corporate and disputes', descId: 'Tambang, energi, EPC, korporasi dan sengketa' },
     { path: '/tools', x: 256, y: 274, code: '03', en: 'Tools', id: 'Alat bantu', descEn: 'Readiness test, risk chain & checklists', descId: 'Uji kesiapan, rantai risiko & daftar periksa' },
     { path: '/contact', x: 454, y: 242, code: '04', en: 'Contact', id: 'Kontak', descEn: 'Speak directly with a partner', descId: 'Bicara langsung dengan partner' }
   ];
@@ -82,14 +82,14 @@
     <p class="lead">
       {#if is404}
         {t(
-          'The address you opened does not match any page on Atmavara Law Firm. Use the map to jump to a mapped area, or search below.',
-          'Alamat yang Anda buka tidak cocok dengan halaman mana pun di Atmavara Law Firm. Klik titik pada peta di samping atau cari halaman di bawah.'
+          'We couldn’t find that page. Search by topic or select a destination on the map.',
+          'Halaman ini tidak ditemukan. Cari berdasarkan topik atau pilih tujuan di peta.'
         )}
       {:else}
         {message || t('Please try again or return to the homepage.', 'Silakan coba lagi atau kembali ke beranda.')}
       {/if}
     </p>
-    {#if is404 && page.url.pathname && page.url.pathname !== '/404'}
+    {#if is404 && page.url.pathname !== link('/404')}
       <p class="err-path"><code>{page.url.pathname}</code></p>
     {/if}
 

@@ -8,7 +8,7 @@
 </script>
 
 <svelte:head>
-  <title>{status} — {status === 404 ? t('Page not found', 'Halaman tidak ditemukan') : t('Error', 'Terjadi kesalahan')} | Atmavara Law Firm</title>
+  <title>{status} | {status === 404 ? t('Page not found', 'Halaman tidak ditemukan') : t('Error', 'Terjadi kesalahan')} | Atmavara Law Firm</title>
   <meta name="robots" content="noindex">
 </svelte:head>
 

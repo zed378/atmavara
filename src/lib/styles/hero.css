@@ -1,0 +1,87 @@
+/* Space for the scales is on the right on wide screens and above the text on phones. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: clamp(760px, 100svh, 1040px);
+  background: #0a1b19;
+  color: var(--paper);
+  padding: var(--head) var(--gut) 0;
+}
+.scene,.scene::after { position: absolute; inset: 0; z-index: -1; overflow: hidden }
+.scene img { width: 100%; height: 100%; object-fit: cover; object-position: 80% 55% }
+.scene.intro img { object-position: 89% 58% }
+.scene::after {
+  content: '';
+  z-index: 0;
+  background: linear-gradient(180deg,#061512e8,transparent 26%,transparent 70%,#071714f5),
+    linear-gradient(90deg,#081c19fa 0%,#081c19eb 26%,#081c19cb 47%,#081c1933 70%,#081c1914);
+}
+.hero-copy { grid-row: 1; align-self: center; padding-block: 52px; max-width: min(52vw, 780px) }
+.hero h1 { font-size: clamp(64px,6.1vw,100px); letter-spacing: -.04em; line-height: 1.02 }
+.hero h1 span { display: block; color: var(--sand) }
+.hero .lead { margin-top: 28px; max-width: 48ch; color: #f0f0e7; font-size: clamp(17px,1.3vw,20px) }
+.hero .acts { margin-top: 36px }
+.hero .btn { gap: 32px }
+.hero h2 { font-size: clamp(36px,3.6vw,56px); max-width: 24ch }
+.stage-list { margin: 24px 0; display: grid; gap: 4px }
+.stage-list li { display: flex; gap: 12px; align-items: baseline }
+.stage-list li::before { content: ''; width: 16px; border-top: 1px solid var(--gold); flex: none; align-self: center }
+.lead-card { display: flex; align-items: center; width: fit-content; text-decoration: none; gap: 16px; font-size: 14px }
+.lead-card b { display: block; font: 500 24px/1.2 var(--serif); color: var(--sand) }
+.lead-card:hover b,.pedigree a:hover { text-decoration: underline }
+.hero-nav { display: flex; align-items: center; gap: 3vw; border-top: 1px solid #fff5; grid-row: 2 }
+.hero-tabs { display: flex; flex: 1; justify-content: space-between; gap: 12px }
+.hero-tabs button { position: relative; display: flex; align-items: baseline; gap: 10px; min-height: 96px; padding: 32px 0; color: var(--paper); background: none; border: none; font-size: clamp(14px,1.1vw,18px); text-align: left }
+.hero-tabs button::before { content: ''; position: absolute; top: -1px; inset-inline: 0; height: 2px; background: var(--sand); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease) }
+.hero-tabs button:is(:hover,[aria-selected=true])::before { transform: scaleX(1) }
+.hero-tabs [aria-selected=true],.num { color: var(--sand) }
+.num { font: 500 18px/1 var(--serif); font-variant-numeric: lining-nums tabular-nums }
+.turn { display: flex; gap: 12px; flex: none }
+.turn button { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: transparent; border: 1px solid #ffffff80; color: var(--paper) }
+.turn button:hover { background: var(--sand); border-color: var(--sand); color: var(--green) }
+.pedigree { display: grid; grid-template-columns: 1fr 2.3fr; gap: 24px 5vw; padding: 40px var(--gut); background: var(--linen); align-items: center }
+.pedigree a { display: flex; align-items: center; gap: 20px; text-decoration: none; font: 500 26px/1.1 var(--serif) }
+.pair { display: flex; gap: 4px; flex: none }
+.pedigree p { font: 500 21px/1.3 var(--serif) }
+.pedigree small { display: block; color: var(--mute); font-size: 13px; line-height: 1.5; margin-top: 8px }
+@media(max-width:1120px) {
+  .hero-copy { max-width: 56vw }
+  .hero h1 { font-size: 6.6vw }
+  .hero-tabs button { align-items: flex-start; flex-direction: column; gap: 4px; padding-block: 20px }
+  .hero-nav { gap: 20px }
+  .pedigree { grid-template-columns: 1fr 2fr }
+}
+@media(max-width:960px) {
+  .hero-tabs button { font-size: 13px }
+  .hero-tabs button .num { font-size: 16px }
+  .hero .lead { max-width: 38ch }
+  .hero { min-height: 740px }
+  .pedigree { grid-template-columns: 1fr }
+  .scene::after { background: linear-gradient(#071714eb, transparent 28%, transparent 58%,#071714),linear-gradient(90deg,#071714fa,#071714cf 51%,#07171422 85%) }
+}
+@media(max-width:760px) {
+  .hero { --photo-height: clamp(320px, 84vw, 480px); min-height: max(760px, 100svh); padding-top: calc(var(--photo-height) - 36px) }
+  .scene { height: calc(var(--photo-height) + 48px) }
+  .scene img,.scene.intro img { object-position: 98% 54% }
+  .scene::after { background: linear-gradient(#071714fa, #081c1914 35%,#0a1b1922 60%,#0a1b19 96%) }
+  .hero-copy { max-width: none; padding: 4px 0 32px }
+  .hero h1 { font-size: clamp(36px,10.8vw,64px); line-height: 1.04 }
+  .hero h2 { font-size: clamp(30px,7.2vw,40px) }
+  .hero .lead { font-size: 16px; margin-top: 20px; max-width: 48ch }
+  .hero .acts { margin-top: 24px; gap: 4px 20px }
+  .hero .btn { padding-inline: 16px; gap: 16px }
+  .hero-nav { gap: 8px }
+  .hero-tabs button { min-height: 80px; justify-content: center; padding: 12px 0; font-size: 15px }
+  .hero-tabs button[aria-selected=false] { display: none }
+  .turn button { width: 44px; height: 44px }
+  .pedigree { padding-block: 32px; gap: 16px }
+  .pedigree a { font-size: 24px }
+  .stage-list { font-size: 15px }
+  .lead-card b { font-size: 21px }
+}
+@media(min-width:761px) and (prefers-reduced-motion:no-preference) {
+  .scene img { animation: approach 1.8s var(--ease) both }
+  @keyframes approach { from { transform: scale(1.035) } }
+}

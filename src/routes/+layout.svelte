@@ -6,6 +6,7 @@
   import { SITE, bare, localize } from '#lib/paths.js';
   import { reveal } from '#lib/reveal.js';
   import '#lib/styles/style.css';
+  import '#lib/styles/hero.css';
   import '#lib/styles/motion.css';
   import Header from '#lib/components/Header.svelte';
   import Footer from '#lib/components/Footer.svelte';
@@ -43,7 +44,7 @@
 </script>
 
 <svelte:head>
-  {#if path !== '/404'}
+  {#if path !== '/404' && !page.error}
     <link rel="canonical" href="{SITE}{localize(i18n.lang, path)}">
     <link rel="alternate" hreflang="en" href="{SITE}{localize('en', path)}">
     <link rel="alternate" hreflang="id" href="{SITE}{localize('id', path)}">

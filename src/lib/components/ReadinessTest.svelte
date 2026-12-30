@@ -18,8 +18,8 @@
     if (!done) return t('Answer what you know. “Not sure” is a useful answer.', 'Jawab yang Anda tahu. “Belum yakin” juga jawaban yang berguna.');
     if (done < 3) return t(`${3 - done} more to answer.`, `Tinggal ${3 - done} pertanyaan lagi.`);
     if (!open.length) return t('All three are in order. Keep the evidence in one file.', 'Ketiganya sudah beres. Simpan buktinya di satu berkas.');
-    const list = open.map((x) => x.toLowerCase()).join('; ');
-    return t(`Settle first: ${list}.`, `Bereskan dulu: ${list}.`);
+    const list = new Intl.ListFormat(lang).format(open.map((x) => x.toLowerCase()));
+    return t(`Check ${list} first.`, `Periksa dulu ${list}.`);
   });
 
   const wa = $derived.by(() => {

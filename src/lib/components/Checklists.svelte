@@ -12,7 +12,8 @@
 
   onMount(() => {
     try {
-      ticks = JSON.parse(localStorage.getItem('atmavara-ticks')) || {};
+      const saved = JSON.parse(localStorage.getItem('atmavara-ticks'));
+      if (saved && typeof saved === 'object' && !Array.isArray(saved)) ticks = saved;
     } catch {
       ticks = {};
       storageBlocked = true;
@@ -82,6 +83,7 @@
   {#each checklists as c, i}
     <article>
       <p class="cl-meta">{doneCounts[i]} / {c.p.length} {l ? 'selesai' : 'done'}</p>
+      <progress value={doneCounts[i]} max={c.p.length} aria-label={c.t[l]}></progress>
       <h3>{c.t[l]}</h3>
       {#each c.p as p, j}
         <label><input type="checkbox" checked={!!ticks[`c${i}-${j}`]} onchange={(e) => tick(`c${i}-${j}`, e.currentTarget.checked)}><span>{p[l]}</span></label>
