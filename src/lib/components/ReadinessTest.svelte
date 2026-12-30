@@ -47,9 +47,9 @@
         <div class="fresh" style="animation-delay:{i * 80}ms">
         <div class="q">
           <div><h3>{q[l]}</h3><p>{q[2 + l]}</p></div>
-          <div class="ans" role="group">
+          <div class="ans" role="group" aria-label={q[l]}>
             {#each answers as a, j}
-              <button type="button" class:bad={j > 0} aria-pressed={picked[i] === j} onclick={() => answer(i, j)}>{a[l]}</button>
+              <button type="button" class={{ bad: j > 0 }} aria-pressed={picked[i] === j} onclick={() => answer(i, j)}>{a[l]}</button>
             {/each}
           </div>
         </div>

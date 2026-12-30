@@ -28,7 +28,7 @@
 </div>
 <!-- The key recreates the list so the CSS animation restarts on each choice. -->
 {#key runs}
-  <ol class="fall" class:late class:go={runs > 0} id="fall">
+  <ol class={['fall', { late, go: runs > 0 }]} id="fall">
     {#each events[ev].s as s, i}
       <li style="--i:{i}"><h3>{s[l]}</h3><p>{late && s[4] ? s[4 + l] : s[2 + l]}</p></li>
     {/each}

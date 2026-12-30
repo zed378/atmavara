@@ -27,9 +27,15 @@
   const dismiss = (e) => {
     if (open && (!menu.contains(e.target) || e.target.closest('a'))) open = false;
   };
+  const onkey = (e) => {
+    if (open && e.key === 'Escape') {
+      open = false;
+      menu?.querySelector('summary')?.focus();
+    }
+  };
 </script>
 
-<svelte:document onclick={dismiss} />
+<svelte:document onclick={dismiss} onkeydown={onkey} />
 
 <header class="head">
   <a class="logo" href={base || '/'}><img src="/img/mark.png" alt="" width="536" height="364">Atmavara Law Firm</a>

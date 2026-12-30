@@ -1,4 +1,5 @@
 <script>
+  import HeroInteractive from '#lib/components/HeroInteractive.svelte';
   import SiteMap from '#lib/components/SiteMap.svelte';
 </script>
 
@@ -9,13 +10,7 @@
   <meta property="og:description" content="Law firm for energy, mining, construction, civil, criminal and administrative law in Indonesia.">
 </svelte:head>
 
-<section class="hero">
-  <div class="say"><h1>Decide with the law and the facts on the same side.</h1><p class="lead">Atmavara Law Firm advises companies and individuals in Indonesia on energy, mining, construction, civil, criminal and administrative law.</p><div class="acts"><a class="btn lt" href="https://wa.me/6287885261625?text=Hello%20Atmavara%20Law%20Firm%2C%20I%20would%20like%20to%20book%20a%20free%20first%20consultation." target="_blank" rel="noopener">Free first consultation</a><a class="b2" href="/services">See our services</a></div></div>
-  <div class="partners">
-    <a href="/team#erwin"><span class="frame"><img src="/img/erwin.jpg" alt="" width="900" height="1125" fetchpriority="high"></span><b>Erwin Erlangga Atmaja, S.H., M.H.</b><span>Managing Partner, Advocate (PERADI member)</span></a>
-    <a href="/team#pramudya"><span class="frame"><img src="/img/pramudya.jpg" alt="" width="900" height="1125" fetchpriority="high"></span><b>Pramudya Jati Tama, S.H.</b><span>Partner, Licensed Advocate</span></a>
-  </div>
-</section>
+<HeroInteractive lang="en" />
 
 <section class="facts" aria-label="Firm facts">
   <dl>

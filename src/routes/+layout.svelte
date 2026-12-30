@@ -2,6 +2,8 @@
   import { afterNavigate, onNavigate } from '$app/navigation';
   import { page } from '$app/state';
   import { reveal } from '#lib/reveal.js';
+  import '#lib/styles/style.css';
+  import '#lib/styles/motion.css';
   import Header from '#lib/components/Header.svelte';
   import Footer from '#lib/components/Footer.svelte';
 

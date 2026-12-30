@@ -43,8 +43,11 @@
       }
     return n ? Math.round((o / n) * 100) : 0;
   };
-  let cross = 2014;
-  while (share(sc(cross)) < 1 && cross < 2026) cross += 0.1;
+  const cross = (() => {
+    let y = 2014;
+    while (share(sc(y)) < 1 && y < 2026) y += 0.1;
+    return y;
+  })();
 
   // Fixed seed so the prerendered forest matches the hydrated one.
   let seed = 7;
@@ -127,7 +130,26 @@
     stop();
   };
 
-  onMount(() => () => cancelAnimationFrame(raf));
+  onMount(() => {
+    let observer;
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches && 'IntersectionObserver' in window) {
+      // Wait at the first year so the clearing does not jump back when playback starts.
+      year = 2014;
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((e) => e.isIntersecting)) return;
+          observer.disconnect();
+          if (!raf) play();
+        },
+        { threshold: 0.6 }
+      );
+      observer.observe(svg);
+    }
+    return () => {
+      observer?.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  });
 
   const river = 'M60 830C120 700 60 610 120 520C170 440 90 330 150 230C190 160 170 90 210 0';
   const road = 'M430 400C420 520 380 600 420 690C440 740 430 790 440 840';
@@ -135,7 +157,7 @@
 
 <div class="map">
   <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
-  <svg bind:this={svg} onclick={point} onkeydown={move} id="site" viewBox="0 40 900 760" preserveAspectRatio="xMidYMid meet" tabindex="0" role="application" aria-label="Site map, illustration. Click a point, or use the arrow keys, to check it against the licence and the forest approval.">
+  <svg bind:this={svg} onclick={point} onkeydown={move} id="site" viewBox="0 40 900 760" preserveAspectRatio="xMidYMid meet" tabindex="0" role="application" aria-label={t('Site map, illustration. Click a point, or use the arrow keys, to check it against the licence and the forest approval.', 'Peta lokasi, ilustrasi. Klik satu titik, atau gunakan tombol panah, untuk mengeceknya terhadap izin tambang dan persetujuan kawasan hutan.')}>
     <defs>
       <mask id="gm"><rect width="900" height="840" fill="#fff" /><path d="M236 214L598 214L598 470L520 470L520 640L236 640Z" fill="#000" /></mask>
       <pattern id="h" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#D0633A" /><path d="M0 0V12" stroke="#F0A27F" stroke-width="4" /></pattern>
@@ -153,28 +175,28 @@
     </g>
     <path d={road} fill="none" stroke="#C9A27E" stroke-width="9" />
     <path d={road} fill="none" stroke="#6E4B36" stroke-width="2" stroke-dasharray="10 8" />
-    <g class:off={!on.land}>
+    <g class={{ off: !on.land }}>
       <path fill="#A8623F" d={blob(k)} />
       <path fill="#8F4F31" d={blob(k * 0.72)} />
       <path fill="#74402A" d={blob(k * 0.48)} />
       <path fill="#5C3223" d={blob(k * 0.26)} />
     </g>
-    <g class:off={!(on.ppkh && on.land)}><path d={blob(k)} fill="url(#h)" mask="url(#gm)" /></g>
-    <g class:off={!on.iup}>
+    <g class={{ off: !(on.ppkh && on.land) }}><path d={blob(k)} fill="url(#h)" mask="url(#gm)" /></g>
+    <g class={{ off: !on.iup }}>
       <path d="M150 120L790 120L790 610L690 610L690 720L150 720Z" fill="none" stroke="#E5CDA9" stroke-width="4.5" />
       <text x="168" y="106" fill="#E5CDA9">{t('Mining licence (IUP)', 'Izin tambang (IUP)')}</text>
     </g>
-    <g class:off={!on.ppkh}>
+    <g class={{ off: !on.ppkh }}>
       <path d="M236 214L598 214L598 470L520 470L520 640L236 640Z" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="14 9" />
       <text x="250" y="198" fill="#fff">{t('Forest approval (PPKH)', 'Kawasan hutan (PPKH)')}</text>
     </g>
-    <g id="pin" class:off={!pin} transform={pin ? `translate(${pin})` : undefined}><circle r="24" fill="#ffffff33" /><path d="M0 0C-7 -16 -17 -24 -17 -38A17 17 0 1 1 17 -38C17 -24 7 -16 0 0Z" fill="#fff" stroke="#142A27" stroke-width="3" /><circle cy="-38" r="6.5" fill="#D0633A" /></g>
+    <g id="pin" class={{ off: !pin }} transform={pin ? `translate(${pin})` : undefined}><circle r="24" fill="#ffffff33" /><path d="M0 0C-7 -16 -17 -24 -17 -38A17 17 0 1 1 17 -38C17 -24 7 -16 0 0Z" fill="#fff" stroke="#142A27" stroke-width="3" /><circle cy="-38" r="6.5" fill="#D0633A" /></g>
   </svg>
   <div class="panel">
     <div class="time">
-      <button id="play" type="button" aria-label="Play / Putar" onclick={play}><svg viewBox="0 0 20 20" aria-hidden="true"><path d={playing ? 'M4 2H8V18H4ZM12 2H16V18H12Z' : 'M5 2L18 10L5 18Z'} fill="#142A27" /></svg></button>
+      <button id="play" type="button" aria-label={playing ? t('Pause animation', 'Jeda animasi') : t('Play animation', 'Putar animasi')} onclick={play}><svg viewBox="0 0 20 20" aria-hidden="true"><path d={playing ? 'M4 2H8V18H4ZM12 2H16V18H12Z' : 'M5 2L18 10L5 18Z'} fill="#142A27" /></svg></button>
       <output id="yr" for="year">{shown}</output>
-      <input id="year" type="range" min="2014" max="2026" step="0.1" value={year} style:--x="{((cross - 2014) / 12) * 100}%" aria-label="Year / Tahun" aria-valuetext={shown} oninput={(e) => { stop(); year = +e.currentTarget.value; }}>
+      <input id="year" type="range" min="2014" max="2026" step="0.1" value={year} style:--x="{((cross - 2014) / 12) * 100}%" aria-label={t('Year', 'Tahun')} aria-valuetext={shown} oninput={(e) => { stop(); year = +e.currentTarget.value; }}>
     </div>
     <p class="read" id="read" aria-live="polite">{#key reading}<span class="fresh" style="display:block">{reading}</span>{/key}</p>
     <div class="keys">

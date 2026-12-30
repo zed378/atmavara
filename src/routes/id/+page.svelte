@@ -1,4 +1,5 @@
 <script>
+  import HeroInteractive from '#lib/components/HeroInteractive.svelte';
   import SiteMap from '#lib/components/SiteMap.svelte';
 </script>
 
@@ -9,13 +10,7 @@
   <meta property="og:description" content="Kantor hukum untuk energi, pertambangan, konstruksi, perdata, pidana, dan tata usaha negara di Indonesia.">
 </svelte:head>
 
-<section class="hero">
-  <div class="say"><h1>Ambil keputusan saat hukum dan fakta sudah sejalan.</h1><p class="lead">Atmavara Law Firm mendampingi perusahaan dan perorangan di Indonesia di bidang energi, pertambangan, konstruksi, perdata, pidana, dan tata usaha negara.</p><div class="acts"><a class="btn lt" href="https://wa.me/6287885261625?text=Halo%20Atmavara%20Law%20Firm%2C%20saya%20ingin%20menjadwalkan%20konsultasi%20awal%20gratis." target="_blank" rel="noopener">Konsultasi awal gratis</a><a class="b2" href="/id/services">Lihat layanan kami</a></div></div>
-  <div class="partners">
-    <a href="/id/team#erwin"><span class="frame"><img src="/img/erwin.jpg" alt="" width="900" height="1125" fetchpriority="high"></span><b>Erwin Erlangga Atmaja, S.H., M.H.</b><span>Managing Partner, Advokat (anggota PERADI)</span></a>
-    <a href="/id/team#pramudya"><span class="frame"><img src="/img/pramudya.jpg" alt="" width="900" height="1125" fetchpriority="high"></span><b>Pramudya Jati Tama, S.H.</b><span>Partner, Advokat berizin</span></a>
-  </div>
-</section>
+<HeroInteractive lang="id" />
 
 <section class="facts" aria-label="Fakta firma">
   <dl>
